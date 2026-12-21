@@ -432,10 +432,12 @@ def train_models(subset="FD001"):
     gb.fit(X_tr_s, y_train)
 
     # CV-derived ensemble weights
-    cv_rf = -cross_val_score(rf, X_tr_s, y_train, cv=3, scoring="neg_mean_absolute_error").mean()
-    cv_gb = -cross_val_score(gb, X_tr_s, y_train, cv=3, scoring="neg_mean_absolute_error").mean()
-    w_rf  = (1/cv_rf) / (1/cv_rf + 1/cv_gb)
-    w_gb  = 1 - w_rf
+    # cv_rf = -cross_val_score(rf, X_tr_s, y_train, cv=3, scoring="neg_mean_absolute_error").mean()
+    # cv_gb = -cross_val_score(gb, X_tr_s, y_train, cv=3, scoring="neg_mean_absolute_error").mean()
+    # w_rf  = (1/cv_rf) / (1/cv_rf + 1/cv_gb)
+    # w_gb  = 1 - w_rf
+    w_rf = 0.45
+    w_gb = 0.55
 
     pred_rf = rf.predict(X_te_s).clip(0, RUL_CLIP)
     pred_gb = gb.predict(X_te_s).clip(0, RUL_CLIP)
