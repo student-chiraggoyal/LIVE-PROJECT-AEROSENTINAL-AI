@@ -1,0 +1,10 @@
+# venv/
+# saved_models/
+# requirements.txt
+# .idea/
+
+
+venv/
+saved_models/
+.idea/
+__pycache__/
